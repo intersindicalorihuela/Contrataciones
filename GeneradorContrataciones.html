@@ -215,6 +215,7 @@ function unificar(hojas){
 }
 
 function construir(hojas, destino){
+  destino = destino || hojas.find(function(h){ return h.tipo === 'datos'; });
   var wb = XLSX.utils.book_new();
   var notas = hojas.filter(function(h){ return h.tipo === 'nota'; });
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([destino.head].concat(destino.filas)), destino.nombre);
@@ -266,7 +267,7 @@ $('btnGenerar').addEventListener('click', async ()=>{
     log.push('Filas repetidas ignoradas en total: ' + destino.dups);
     log.push('Hoja "Datos" final: ' + destino.filas.length + ' contratos');
 
-    wbResultado = construir(hojas);
+    wbResultado = construir(hojas, destino);
 
     const tbl = $('tablaResumen');
     tbl.innerHTML = '<tr><th>Hoja</th><th style="text-align:right">Contratos</th><th style="text-align:right">Añadidas ahora</th><th style="text-align:right">Duplicadas ignoradas</th></tr>' +
