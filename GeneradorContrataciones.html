@@ -199,6 +199,17 @@ function agregarFilas(hoja, filasObj){
 function unificar(hojas){
   var datos = hojas.filter(function(h){ return h.tipo === 'datos'; });
   var destino = datos.find(function(h){ return h.nombre === 'Datos'; }) || hojaDatosNueva();
+  if (!destino.firmas) {
+    // La hoja "Datos" ya unificada (leída del maestro) no tiene registro de firmas: lo reconstruimos
+    destino.firmas = new Set();
+    destino.adds = 0;
+    destino.dups = 0;
+    destino.filas.forEach(function(r){
+      if (!r || !r.some(function(v){ return v !== '' && v != null; })) return;
+      var f = filaDesdeFila(r, destino.col);
+      if (f) destino.firmas.add(firmarFila(f));
+    });
+  }
   var migradas = 0, saltadas = 0;
   datos.forEach(function(h){
     if (h === destino) return;
