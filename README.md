@@ -20,6 +20,13 @@ marcadores. En la pantalla de SanGVA "Contratados por categoría": elige la CATE
 marcador y espera (si sale el captcha, resuélvelo y pulsa Obtener Listado). Descarga
 `CATEGORIA.xlsx` por cada categoría y cierra la tirada con la siguiente.
 
+También hay una versión multi-categoría: `marcador_contrataciones_multi.html` (**Extractor
+Contrataciones (multi)**). Pulsa el marcador sin elegir nada y se abre un panel con todas las
+categorías para marcar varias (o todas) de una vez: las recorre una a una automáticamente y
+descarga **un único** `Contrataciones_extractor.xlsx` con todo junto, listo para el paso 2. Además
+comprueba que cada listado es de la categoría pedida: si la web no refrescó y salen filas de otra
+categoría, las descarta y avisa.
+
 **2. Unificar con el Excel maestro**
 
 Abre `GeneradorContrataciones.html`, sube el `Contrataciones.xlsx` del mes anterior y todos los
